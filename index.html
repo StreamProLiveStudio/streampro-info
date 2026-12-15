@@ -3,126 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StreamPro (StreamProlive) — About, Privacy &amp; Terms</title>
+  <title>StreamPro Live Studio — About, Privacy Policy & Terms</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --border: #232d3f;
-      --text: #e6edf3;
-      --muted: #9ba7b4;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
+      --bg: #121214;
+      --surface: #1a1a1f;
+      --surface-alt: #222229;
+      --border: #2e2e38;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --coral: #ff5a5f;
+      --amber: #ffb400;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 2rem 1rem 4rem;
+      padding: 24px 16px 48px;
     }
-    .container { max-width: 820px; margin: 0 auto; }
+    .container { max-width: 860px; margin: 0 auto; }
     header {
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 28px 20px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 20px;
     }
-    header h1 { font-size: 2rem; color: var(--accent); margin-bottom: 0.4rem; }
-    header p { color: var(--muted); font-size: 1rem; }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      margin-top: 1.2rem;
-    }
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.92rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    nav a:hover { background: rgba(56, 189, 248, 0.2); }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      margin-bottom: 1.25rem;
-    }
-    h2 { font-size: 1.35rem; color: var(--accent); margin-bottom: 0.85rem; }
-    p, li { color: var(--muted); margin-bottom: 0.65rem; font-size: 0.96rem; }
-    ul { padding-left: 1.25rem; }
-    code {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 0.15rem 0.4rem;
-      border-radius: 5px;
-      font-size: 0.9rem;
-    }
-    .btn {
+    .brand-badge {
       display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.65rem 1.25rem;
-      background: var(--accent);
-      color: #0b0f17;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #121214;
+      background: var(--amber);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    .btn:hover { background: var(--accent-hover); }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    h1 span { color: var(--coral); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1 1 180px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--coral); color: var(--text); }
+    .tab-btn.active {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: none;
+    }
+    .card.active { display: block; }
+    h2 {
+      font-size: 20px;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 16px;
+      color: var(--amber);
+      margin: 18px 0 8px;
+    }
+    p { color: var(--text); margin-bottom: 12px; font-size: 15px; }
+    ul { margin: 8px 0 14px 20px; color: var(--muted); font-size: 14.5px; }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+    .support-box {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+    }
+    .btn-stars {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 11px 18px;
+      background: var(--amber);
+      color: #121214;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .btn-stars:hover { opacity: 0.92; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>StreamPro</h1>
-      <p>StreamProlive — Seamless streaming, unified experience.</p>
-      <nav>
-        <a href="#about">About &amp; Support</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms &amp; Conditions</a>
-      </nav>
+      <div class="brand-badge">Official Info &amp; Policies</div>
+      <h1><span>StreamPro</span> Live Studio</h1>
+      <p class="subtitle">Mobile Live Streaming, Screen Broadcasting &amp; RTMP Studio</p>
     </header>
 
-    <section id="about">
-      <h2>About &amp; Support</h2>
-      <p><strong>StreamPro</strong> (full name: <strong>StreamProlive</strong>, official installer: <code>StreamProlive.apk</code>) is designed to deliver a fast, clean, and reliable media streaming experience across your devices.</p>
-      <p>For updates, announcements, and community support, join our official Telegram channel:</p>
-      <a class="btn" href="https://t.me/streamprolive" target="_blank" rel="noopener noreferrer">Join StreamPro on Telegram</a>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="openTab('about', this)">About &amp; Support</button>
+      <button class="tab-btn" onclick="openTab('privacy', this)">Privacy Policy</button>
+      <button class="tab-btn" onclick="openTab('terms', this)">Terms &amp; Conditions</button>
+    </nav>
+
+    <section id="about" class="card active">
+      <h2>About StreamPro Live Studio</h2>
+      <p>
+        <strong>StreamPro Live Studio</strong> is a dedicated Android live-streaming and screen-broadcasting application designed for creators, gamers, and educators. It enables smooth RTMP live streaming, floating studio controls, custom overlays, and reliable audio-video capture directly from your device.
+      </p>
+      <h3>Key Features</h3>
+      <ul>
+        <li><strong>RTMP Live Broadcasting:</strong> Stream to YouTube, Twitch, Facebook, or any custom RTMP server.</li>
+        <li><strong>Screen &amp; Audio Capture:</strong> Broadcast gameplay, tutorials, or live events with clear microphone and internal audio mixing.</li>
+        <li><strong>Floating Studio Controls:</strong> Manage your stream status, overlays, and alerts effortlessly while using other apps.</li>
+      </ul>
+      <div class="support-box">
+        <h3>Support StreamPro Live Studio with Telegram Stars ⭐</h3>
+        <p>
+          If you enjoy using <strong>StreamPro Live Studio</strong> and want to support ongoing development, you can send voluntary donations using <strong>Telegram Stars (⭐)</strong> through our official Telegram channel <strong>@Streamprolive</strong>.
+        </p>
+        <a class="btn-stars" href="https://t.me/Streamprolive" target="_blank" rel="noopener noreferrer">
+          ⭐ Donate via @Streamprolive on Telegram
+        </a>
+      </div>
     </section>
 
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p>Your privacy matters to us. StreamPro (StreamProlive) is built with a privacy-first approach:</p>
+    <section id="privacy" class="card">
+      <h2>Privacy Policy — StreamPro Live Studio</h2>
+      <p>
+        <strong>StreamPro Live Studio</strong> respects your privacy and complies with Google Play Store policies. We do not sell your personal data or collect unnecessary information.
+      </p>
+      <h3>1. App Permissions</h3>
       <ul>
-        <li>We do not sell, rent, or trade your personal information to third parties.</li>
-        <li>Minimal technical data may be processed solely to maintain app stability and performance.</li>
-        <li>External links (such as Telegram) are governed by their respective privacy policies.</li>
+        <li><strong>Microphone / Audio:</strong> Used solely to capture your voice and audio during live streams or recordings initiated by you.</li>
+        <li><strong>Screen Capture:</strong> Used to broadcast or record your device screen only when you actively start a streaming session.</li>
+        <li><strong>Display Over Other Apps:</strong> Used to show floating stream controls, status indicators, and overlays while other apps are open.</li>
+        <li><strong>Notifications:</strong> Used to display persistent foreground service notifications while streaming is active, as required by Android.</li>
+        <li><strong>Android Photo Picker:</strong> Used to let you select images or thumbnails for overlays without granting broad storage access.</li>
       </ul>
+      <h3>2. RTMP &amp; WebView Privacy</h3>
+      <p>
+        Your RTMP server URLs and stream keys are used strictly to establish a direct broadcast connection to your chosen streaming platform. Any embedded WebView components (such as chat or overlay widgets) load only the URLs you configure and do not track you across third-party apps.
+      </p>
+      <h3>3. Screen Sharing Protection</h3>
+      <p>
+        <strong>StreamPro Live Studio</strong> never captures your screen in the background without an explicit user action and an active Android MediaProjection prompt. You can pause or stop screen sharing at any time.
+      </p>
+      <h3>4. Local Data Retention</h3>
+      <p>
+        Stream profiles, RTMP settings, and app preferences are stored locally on your device. Uninstalling <strong>StreamPro Live Studio</strong> or clearing app data permanently removes this locally stored information.
+      </p>
     </section>
 
-    <section id="terms">
-      <h2>Terms &amp; Conditions</h2>
-      <p>By installing or using StreamPro (<code>StreamProlive.apk</code>), you agree to the following terms:</p>
-      <ul>
-        <li>You are responsible for ensuring your use complies with applicable local laws and regulations.</li>
-        <li>StreamProlive is provided on an "as-is" basis without warranties of any kind.</li>
-        <li>We reserve the right to update these terms and the service at any time.</li>
-      </ul>
+    <section id="terms" class="card">
+      <h2>Terms &amp; Conditions — StreamPro Live Studio</h2>
+      <h3>1. Acceptance of Terms</h3>
+      <p>
+        By downloading, installing, or using <strong>StreamPro Live Studio</strong>, you agree to be bound by these Terms &amp; Conditions. If you do not agree, please discontinue use of the application.
+      </p>
+      <h3>2. User Content Responsibility</h3>
+      <p>
+        You are solely responsible for all audio, video, screen content, and broadcasts transmitted using <strong>StreamPro Live Studio</strong>. You must ensure your streams comply with applicable laws and the community guidelines of your target streaming platform.
+      </p>
+      <h3>3. RTMP Stream Key Security</h3>
+      <p>
+        You are responsible for keeping your RTMP stream keys and server credentials confidential. <strong>StreamPro Live Studio</strong> stores your stream configuration locally and is not liable for unauthorized broadcasts resulting from shared or compromised stream keys.
+      </p>
+      <h3>4. Voluntary Donations via Telegram Stars</h3>
+      <p>
+        Donations made using <strong>Telegram Stars (⭐)</strong> via our official Telegram channel (<strong>@Streamprolive</strong>) are strictly voluntary and non-refundable. Supporting <strong>StreamPro Live Studio</strong> through Telegram Stars does not grant exclusive ownership or alter the core terms of app usage.
+      </p>
     </section>
 
     <footer>
-      &copy; 2025 StreamPro (StreamProlive). All rights reserved.
+      &copy; 2025 StreamPro Live Studio &middot; Official Telegram: @Streamprolive
     </footer>
   </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
